@@ -1,0 +1,24 @@
+@startuml 
+skinparam package { 
+    BackgroundColor lightyellow 
+    BorderColor black 
+    ArrowColor black 
+    Shadowing true 
+} 
+ 
+package main_java { 
+} 
+ 
+package main_java_consoleClient { 
+} 
+ 
+package main_java_bookstore { 
+} 
+ 
+package main_java_gui { 
+} 
+ 
+ 
+main_java_consoleClient ..> main_java_bookstore 
+main_java_gui ..> main_java_bookstore 
+ @enduml 

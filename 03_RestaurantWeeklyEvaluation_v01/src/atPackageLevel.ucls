@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<class-diagram version="1.2.4" icons="true" automaticImage="PNG" always-add-relationships="true" generalizations="true" 
+  realizations="true" associations="true" dependencies="true" nesting-relationships="true" router="FAN">  
+  <package id="1" language="java" name="reportinEngines" project="03_RestaurantWeeklyEvaluation_v01" 
+    file="/03_RestaurantWeeklyEvaluation_v01/src/reportinEngines" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="72" y="219"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="2" language="java" name="dataLoad" project="03_RestaurantWeeklyEvaluation_v01" 
+    file="/03_RestaurantWeeklyEvaluation_v01/src/dataLoad" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="219" y="219"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="3" language="java" name="userViews" project="03_RestaurantWeeklyEvaluation_v01" 
+    file="/03_RestaurantWeeklyEvaluation_v01/src/userViews" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="380" y="52"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="4" language="java" name="dataModel" project="03_RestaurantWeeklyEvaluation_v01" 
+    file="/03_RestaurantWeeklyEvaluation_v01/src/dataModel" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="341" y="309"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="5" language="java" name="mainEngine" project="03_RestaurantWeeklyEvaluation_v01" 
+    file="/03_RestaurantWeeklyEvaluation_v01/src/mainEngine" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="240" y="129"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="6" language="java" name="userViews.javafx" project="03_RestaurantWeeklyEvaluation_v01" 
+    file="/03_RestaurantWeeklyEvaluation_v01/src/userViews/javafx" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="442" y="127"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="7" language="java" name="userViews.swing" project="03_RestaurantWeeklyEvaluation_v01" 
+    file="/03_RestaurantWeeklyEvaluation_v01/src/userViews/swing" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="414" y="218"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <dependency id="8">    
+    <end type="SOURCE" refId="2"/>    
+    <end type="TARGET" refId="4"/>  
+  </dependency>  
+  <dependency id="9">    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="5"/>  
+  </dependency>  
+  <dependency id="10">    
+    <end type="SOURCE" refId="1"/>    
+    <end type="TARGET" refId="4"/>  
+  </dependency>  
+  <dependency id="11">    
+    <bendpoint x="507" y="238"/>    
+    <end type="SOURCE" refId="6"/>    
+    <end type="TARGET" refId="4"/>  
+  </dependency>  
+  <dependency id="12">    
+    <end type="SOURCE" refId="7"/>    
+    <end type="TARGET" refId="5"/>  
+  </dependency>  
+  <dependency id="13">    
+    <end type="SOURCE" refId="7"/>    
+    <end type="TARGET" refId="4"/>  
+  </dependency>  
+  <dependency id="14">    
+    <end type="SOURCE" refId="6"/>    
+    <end type="TARGET" refId="5"/>  
+  </dependency>  
+  <dependency id="15">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="1"/>  
+  </dependency>  
+  <dependency id="16">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="4"/>  
+  </dependency>  
+  <dependency id="17">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="2"/>  
+  </dependency>  
+  <classifier-display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
+    sort-features="false" accessors="true" visibility="true">    
+    <attributes public="true" package="true" protected="true" private="true" static="true"/>    
+    <operations public="true" package="true" protected="true" private="true" static="true"/>  
+  </classifier-display>  
+  <association-display labels="true" multiplicity="true"/>
+</class-diagram>

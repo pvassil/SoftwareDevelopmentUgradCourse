@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Chilon",
+    "city": "Sparta",
+    "birthDate": "c. 600 BCE",
+    "deathDate": "c. 520 BCE",
+    "famousQuote": "Do not speak evil of the dead."
+  },
+  {
+    "name": "Anacharsis",
+    "city": "Scythia",
+    "birthDate": "c. 600 BCE",
+    "deathDate": "c. 550 BCE",
+    "famousQuote": "The vine bears three clusters of grapes: the first of pleasure, the second of intoxication, the third of disgust."
+  },
+  {
+    "name": "Cleobulus",
+    "city": "Lindos",
+    "birthDate": "c. 600 BCE",
+    "deathDate": "c. 530 BCE",
+    "famousQuote": "Moderation is the chief good."
+  },
+  {
+    "name": "Pittacus",
+    "city": "Mytilene",
+    "birthDate": "c. 640 BCE",
+    "deathDate": "c. 568 BCE",
+    "famousQuote": "Know thine opportunity."
+  },
+  {
+    "name": "Bias",
+    "city": "Priene",
+    "birthDate": "c. 600 BCE",
+    "deathDate": "c. 530 BCE",
+    "famousQuote": "All my possessions I carry with me."
+  },
+  {
+    "name": "Thales",
+    "city": "Miletus",
+    "birthDate": "c. 624 BCE",
+    "deathDate": "c. 546 BCE",
+    "famousQuote": "The most difficult thing in life is to know yourself."
+  },
+  {
+    "name": "Solon",
+    "city": "Athens",
+    "birthDate": "c. 630 BCE",
+    "deathDate": "c. 560 BCE",
+    "famousQuote": "Nothing in excess."
+  }
+]

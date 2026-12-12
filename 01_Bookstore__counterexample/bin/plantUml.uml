@@ -1,0 +1,56 @@
+@startuml
+class Book [[java:bookstorecounterexample.Book]] {
+	-author: String
+	-packaging: int
+	-yearPublished: int
+	+Book(aTitle: String, anAuthor: String, aDate: int, aPrice: double, aPackage: int)
+	+showDetails(): void
+}
+class Item {
+}
+Item <|-- Book
+class CD [[java:bookstorecounterexample.CD]] {
+	-artist: String
+	-discount: double
+	+CD(aTitle: String, aPrice: double, anArtist: String, aDiscount: double)
+	+getFinalPrice(): double
+	+showDetails(): void
+}
+class Item {
+}
+Item <|-- CD
+class Item [[java:bookstorecounterexample.Item]] {
+	#title: String
+	#price: double
+	+Item()
+	+Item(aTitle: String, aPrice: double)
+	+showDetails(): void
+	+getOriginalPrice(): double
+	+getFinalPrice(): double
+}
+class ShoppingCart [[java:bookstorecounterexample.ShoppingCart]] {
+	-totalCost: float
+	+ShoppingCart()
+	+addItem(item: Item): void
+	+removeItem(i: int): void
+	-computeTotalCost(): void
+	+getTotalCost(): float
+	+showDetails(): void
+}
+class Item {
+}
+ShoppingCart --> "*" Item : items
+class SimpleBookstoreApplication [[java:bookstorecounterexample.SimpleBookstoreApplication]] {
+	+{static} main(args: String[]): void
+}
+class ItemManager [[java:bookstorecounterexample.ItemManager]] {
+	+ItemManager()
+	+addItem(anItem: Item): void
+	+removeItem(index: int): void
+	+getItem(index: int): Item
+	+reportAllItems(): void
+}
+class Item {
+}
+ItemManager --> "*" Item : allItems
+@enduml

@@ -1,0 +1,15 @@
+#This project consists of the following folders:
+	- design: contains the files regarding the architecture of the system
+	- doc: contains a list of HTML files that are responsible for displaying
+		   the documentation of the source code of the project.
+	- input: contains the input files of the source code
+	- output: output files that are created from the source code
+	- requirements: contains the requirements of this example and the use cases
+	- src: source code of the project (including UML diagrams)
+	
+#How to build
+ - at build path, set the compiler (JRE system library) to Java 17	
+
+#How to run
+- Go to Run configurations and make a Run configuration for userViews.ApplicationMainGui
+- Run as Java Application

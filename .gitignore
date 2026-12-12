@@ -1,0 +1,4 @@
+# Compiled Java classes & build output
+*.class
+target/
+build/

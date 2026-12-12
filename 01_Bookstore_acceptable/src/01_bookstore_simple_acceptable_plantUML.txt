@@ -1,0 +1,79 @@
+@startuml
+skinparam class {
+    BackgroundColor lightyellow
+    BorderColor black
+    ArrowColor black
+}
+
+class Item {
+#title: String
+#price: double
+#id: int
++Item(): Constructor
++Item(String aTitle, double aPrice, int id): Constructor
++showDetails(): String
++getId(): int
++getTitle(): String
++getDetails(): String
++getOriginalPrice(): double
++getFinalPrice(): double
+}
+
+class Book {
+-author: String
+-packaging: PackageType
+-yearPublished: int
++Book(String aTitle, int aDate, String anAuthor, PackageType aPackageType, double aPrice, int id): Constructor
++showDetails(): String
++getDetails(): String
++getFinalPrice(): double
+}
+
+class CD {
+-artist: String
+-discount: double
++CD(String aTitle, double aDiscount, String anArtist, double aPrice, int id): Constructor
++showDetails(): String
++getFinalPrice(): double
++getDetails(): String
+}
+
+class SimpleBookstoreApplication {
+-reader: Scanner
++SimpleBookstoreApplication(): Constructor
++printMenu(): int
++main(String[] args): void
++getReader(): Scanner
+}
+
+class ItemManager {
+-allItems: List[Item]
++ItemManager(): Constructor
++addItem(Item anItem): int
++getAllItems(): List[Item]
++reportAllItems(): String
++removeItem(int index): int
++getItem(int index): Item
+}
+
+class ShoppingCart {
+-items: List[Item]
+-totalCost: float
++ShoppingCart(): Constructor
++getTotalCost(): float
++showDetails(): String
++addItem(Item item): int
+-computeTotalCost(): void
++getItems(): List[Item]
++removeItem(int anId): int
+}
+
+Book --|> Item
+CD --|> Item
+SimpleBookstoreApplication ..> ShoppingCart
+SimpleBookstoreApplication ..> ItemManager
+SimpleBookstoreApplication ..> Book
+SimpleBookstoreApplication ..> CD
+ItemManager o-- Item
+ShoppingCart o-- Item
+ @enduml

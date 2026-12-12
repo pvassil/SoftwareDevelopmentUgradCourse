@@ -1,0 +1,35 @@
+@startuml 
+skinparam package { 
+    BackgroundColor lightyellow 
+    BorderColor black 
+    ArrowColor black 
+    Shadowing true 
+} 
+ 
+package main_java_app { 
+} 
+ 
+package main_java_reporting { 
+} 
+ 
+package main_java_controller { 
+} 
+ 
+package main_java { 
+} 
+ 
+package main_java_load { 
+} 
+ 
+package main_java_model { 
+} 
+ 
+ 
+main_java_app ..> main_java_model 
+main_java_app ..> main_java_controller 
+main_java_reporting ..> main_java_model 
+main_java_controller ..> main_java_load 
+main_java_controller ..> main_java_model 
+main_java_controller ..> main_java_reporting 
+main_java_load ..> main_java_model 
+ @enduml 

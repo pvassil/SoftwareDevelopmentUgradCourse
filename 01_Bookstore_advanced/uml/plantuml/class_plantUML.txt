@@ -1,0 +1,155 @@
+@startuml
+skinparam class {
+    BackgroundColor lightyellow
+    BorderColor black
+    ArrowColor black
+}
+
+class ItemManager {
+-allItems: List[Item]
++ItemManager(): Constructor
++addItem(Item anItem): int
++removeItem(int index): int
++getItem(int index): Item
++reportAllItems(): String
++getAllItems(): List[Item]
+}
+
+class ItemFactory {
++createBook(String aTitle, int aDate, String anAuthor, double aPrice, int aPackage, int id): Item
++createCD(String aTitle, double aDiscount, String anArtist, double aPrice, int id): Item
++createItem(String aTitle, double aDiscount, String anArtist, int aType, int aDate, String anAuthor, double aPrice, int aPackage, int id): Item
+}
+
+class CartViewer {
++CartViewer(): Constructor
++CartViewer(Stage stage, ShoppingCart cart): Constructor
+-init(Stage stage, ShoppingCart cart): void
+}
+
+class ShoppingCart {
+-items: List[Item]
+-totalCost: float
++ShoppingCart(): Constructor
++getTotalCost(): float
++addItem(Item item): int
++getItems(): List[Item]
++removeItem(int anId): int
+-computeTotalCost(): void
++showDetails(): String
+}
+
+class Gui {
+-amazon: ItemManager
+-itemFactory: ItemFactory
++Gui(): Constructor
++main(String[] args): void
++start(Stage primaryStage): void
+}
+
+class CartController {
+-cartItemTable: TableView[ShopItem]
+-cartItemTitle: TableColumn[ShopItem,String]
+-cartItemPrice: TableColumn[ShopItem,String]
+~cartItems: ObservableList[ShopItem]
+-totalCost: Label
+-cart: ShoppingCart
++CartController(ShoppingCart cart): Constructor
++removeFromCart(): void
++setCartItems(): void
+}
+
+class GuiEventHandler {
+-additionButton: Button
+-tableItems: TableView[ShopItem]
+-title: TableColumn[ShopItem,String]
+-price: TableColumn[ShopItem,String]
+~items: ObservableList[ShopItem]
+-stage: Stage
+-cart: ShoppingCart
+-originalItems: List[Item]
++GuiEventHandler(List[Item] items): Constructor
++setItems(): void
++setStage(Stage stage): void
+-addItem(ActionEvent event): void
++showCart(): void
++exit(): void
++getStage(): Stage
+}
+
+class Book {
+-author: String
+-packaging: PackageType
+-yearPublished: int
++Book(String aTitle, int aDate, String anAuthor, double aPrice, int aPackage, int id): Constructor
++getDescriptionInDetail(): String
++getFinalPrice(): double
++getDescriptionShort(): String
+}
+
+class ShopItem {
+-title: SimpleStringProperty
+-price: SimpleStringProperty
+-id: int
++ShopItem(double price, int id, String title): Constructor
++getPrice(): String
++setPrice(SimpleStringProperty price): void
++getId(): int
++setId(int id): void
++getTitle(): String
++setTitle(SimpleStringProperty title): void
+}
+
+class CD {
+-artist: String
+-discount: double
++CD(String aTitle, double aDiscount, String anArtist, double aPrice, int id): Constructor
++getDescriptionShort(): String
++getFinalPrice(): double
++getDescriptionInDetail(): String
+}
+
+class Item {
+#title: String
+#price: double
+#id: int
++Item(): Constructor
++Item(String aTitle, double aPrice, int id): Constructor
++getFinalPrice(): double
++getId(): int
++getTitle(): String
++getDescriptionShort(): String
++getOriginalPrice(): double
++getDescriptionInDetail(): String
+}
+
+class AdvancedBookstoreApplication {
+-reader: Scanner
++AdvancedBookstoreApplication(): Constructor
++printMenu(): int
++main(String[] args): void
++getReader(): Scanner
+}
+
+ItemManager o-- Item
+ItemFactory ..> Book
+ItemFactory ..> Item
+ItemFactory ..> CD
+CartViewer ..> ShoppingCart
+CartViewer ..> CartController
+ShoppingCart o-- Item
+Gui --> ItemManager
+Gui --> ItemFactory
+Gui ..> GuiEventHandler
+CartController --> ShoppingCart
+CartController --> ShopItem
+GuiEventHandler ..> CartViewer
+GuiEventHandler o-- Item
+GuiEventHandler --> ShopItem
+GuiEventHandler --> ShoppingCart
+Book --|> Item
+CD --|> Item
+AdvancedBookstoreApplication ..> ItemManager
+AdvancedBookstoreApplication ..> ShoppingCart
+AdvancedBookstoreApplication ..> ItemFactory
+ @enduml

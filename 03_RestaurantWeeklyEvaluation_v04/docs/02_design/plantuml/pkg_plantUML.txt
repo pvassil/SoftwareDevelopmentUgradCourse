@@ -1,0 +1,28 @@
+@startuml
+set namespaceSeparator none
+skinparam shadowing false
+skinparam packageBackgroundColor #EFF7FF
+skinparam packageBorderColor #355571
+skinparam ArrowColor #355571
+skinparam defaultFontSize 16
+skinparam ranksep 42
+package app {}
+package controller {}
+package reporting {}
+package load {}
+package model {}
+package "model.salary" as salary #E1F5EC {}
+package "model.util" as util #FFF1D6 {}
+app ..> controller
+app ..> model
+controller ..> reporting
+controller ..> load
+controller ..> model
+reporting ..> model
+load ..> model
+model ..> salary
+model ..> util
+controller ..> util
+reporting ..> util
+salary ..> util
+@enduml

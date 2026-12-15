@@ -1,0 +1,279 @@
+@startuml
+set namespaceSeparator none
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam nodesep 30
+skinparam ranksep 45
+hide empty members
+class JPanel
+class JFrame
+abstract class AbstractRecordLoader<E>
+AbstractRecordLoader <|-- EmployeeLoader
+AbstractRecordLoader <|-- DishLoader
+AbstractRecordLoader <|-- OrderLoader
+EmployeeLoader ..> EmployeeFactory
+EmployeeFactory ..> Employee : creates
+
+Employee --> "1" EmployeeType : type
+package "model.salary" #EFF7FF {
+  interface SalaryCalculatorInterface {
+    +calculateSalary(evaluation: double): double
+  }
+  class SalaryCalculatorFactory {
+    +{static} create(type: EmployeeType): SalaryCalculatorInterface
+  }
+  class ChefSalaryCalculator {
+    +calculateSalary(evaluation: double): double
+  }
+  class SousChefSalaryCalculator {
+    +calculateSalary(evaluation: double): double
+  }
+  class ChefDeCuisineSalaryCalculator {
+    +calculateSalary(evaluation: double): double
+  }
+  SalaryCalculatorInterface <|.. ChefSalaryCalculator
+  SalaryCalculatorInterface <|.. SousChefSalaryCalculator
+  SalaryCalculatorInterface <|.. ChefDeCuisineSalaryCalculator
+  SalaryCalculatorFactory ..> ChefSalaryCalculator : creates
+  SalaryCalculatorFactory ..> SousChefSalaryCalculator : creates
+  SalaryCalculatorFactory ..> ChefDeCuisineSalaryCalculator : creates
+}
+Employee *--> "1" SalaryCalculatorInterface : salaryCalculator
+Employee ..> SalaryCalculatorFactory : calls create()
+SalaryCalculatorFactory ..> EmployeeType
+EmployeeFactory ..> EmployeeType
+EmployeeTest ..> EmployeeType
+package "model.util" #FFF1D6 {
+  enum EmployeeType [[java:model.util.EmployeeType]] {
+    CHEF
+    SOUS_CHEF
+    CHEF_DE_CUISINE
+  }
+  class WeeklyStats [[java:model.util.WeeklyStats]] {
+  	-{static} numEmployees: int
+  	-{static} numDishes: int
+  	-{static} numOrders: int
+  	-{static} totalGain: double
+  	-{static} totalAvgStars: double
+  	+{static} getNumEmployees(): int
+  	+{static} setNumEmployees(numEmployees: int): void
+  	+{static} getNumDishes(): int
+  	+{static} setNumDishes(numDishes: int): void
+  	+{static} getNumOrders(): int
+  	+{static} setNumOrders(numOrders: int): void
+  	+{static} getTotalGain(): double
+  	+{static} setTotalGain(totalGain: double): void
+  	+{static} getTotalAvgStars(): double
+  	+{static} setTotalAvgStars(totalAvgStars: double): void
+  }
+}
+ChefDeCuisineSalaryCalculator ..> WeeklyStats
+MainEngine ..> WeeklyStats : updates
+ReportGeneratorForHTML ..> WeeklyStats : reads
+MainEngineTest ..> WeeklyStats
+EmployeeTest ..> WeeklyStats
+class DataModelTest [[java:model.DataModelTest]] {
+	+{static} setUpBeforeClass(): void
+	+setUp(): void
+	+testEmployeeFactoryNull(): void
+	+testDataRecords(): void
+}
+DataModelTest --> "1" EmployeeFactory : employeeFactory
+DataModelTest --> "*" Employee : personnel
+DataModelTest --> "*" MenuDish : menu
+DataModelTest --> "*" OrderItem : orders
+DataModelTest --> "1" IFullDataLoader : dataLoader
+DataModelTest --> "1" FullDataLoaderFactory : dataLoaderFactory
+class Employee [[java:model.Employee]] {
+	-firstName: String
+	-middleName: String
+	-lastName: String
+	-salary: double
+	-evaluation: double
+	+Employee(fName: String, mName: String, lName: String, type: EmployeeType)
+	+getType(): EmployeeType
+	+computeSalary(): double
+	+addOrder(o: OrderItem): void
+	+computeEmpStats(): int
+	+getShortReport(): String
+	+getName(): String
+	+getSalary(): double
+	+getEvaluation(): double
+	+getNumberOfOrders(): int
+}
+Employee --> "*" OrderItem : orders
+class EmployeeTest [[java:model.EmployeeTest]] {
+	+chefUsesCurrentAverageAfterEachUpdate()
+	+sousChefEarnsBasePlusRatingPay()
+	+chefDeCuisineEarnsBonusOnlyAboveFourStars()
+	+unknownRoleReturnsNull()
+}
+EmployeeTest --> "1" EmployeeFactory : factory
+class FullDataLoaderFactory [[java:load.FullDataLoaderFactory]] {
+	+createFullDataLoader(className: String, empPath: String, dishPath: String, orderPath: String): IFullDataLoader
+}
+class MainEngineTest [[java:controller.MainEngineTest]] {
+	+{static} setUpBeforeClass(): void
+	+setUp(): void
+	+testLoadAllData(): void
+	+testComputeAllStats(): void
+	+testCreateReports(): void
+}
+MainEngineTest --> "1" MainEngine : mainEngine
+class EmployeeFactory [[java:model.EmployeeFactory]] {
+	+createEmp(fName: String, mName: String, lName: String, type: String): Employee
+}
+class ReportGeneratorForFiles [[java:reporting.ReportGeneratorForFiles]] {
+	+reportOnEmps(personnel: List<Employee>): int
+	+reportOnDishes(menu: List<MenuDish>): int
+}
+IReportGenerator <|.. ReportGeneratorForFiles
+interface IReportGenerator [[java:reporting.IReportGenerator]] {
+	reportOnEmps(personnel: List<Employee>): int
+	reportOnDishes(menu: List<MenuDish>): int
+}
+class DishTableView [[java:app.DishTableView]] {
+	-{static} serialVersionUID: long
+	-table: JTable
+	-tableModel: DefaultTableModel
+	+DishTableView(data: List<MenuDish>)
+}
+JPanel <|-- DishTableView
+class ReportGeneratorForHTML [[java:reporting.ReportGeneratorForHTML]] {
+	+reportOnEmps(personnel: List<Employee>): int
+	+reportOnDishes(menu: List<MenuDish>): int
+	-rasterToHTML(fileName: String, title: String, raster: String[][], numRows: int, numCols: int): int
+}
+IReportGenerator <|.. ReportGeneratorForHTML
+class simpleTryUserMain [[java:app.simpleTryUserMain]] {
+	+{static} main(args: String[]): void
+}
+
+interface IMainController [[java:controller.IMainController]] {
+	performRestaurantAssessment(): void
+	getEmployees(data: List<Employee>): int
+	getDishes(data: List<MenuDish>): int
+}
+interface IFullDataLoader [[java:load.IFullDataLoader]] {
+	performFullDataLoad(personnel: List<Employee>, menu: List<MenuDish>, orders: List<OrderItem>): int
+}
+class EmployeeLoader [[java:load.EmployeeLoader]] {
+	+constructObjectFromRow(tokens: String[], personnel: List<Employee>): int
+	+load(fileName: String, delimeter: String, hasHeaderLine: boolean, numFields: int, objCollection: List<Employee>): int
+}
+class DishLoader [[java:load.DishLoader]] {
+	+constructObjectFromRow(tokens: String[], objCollection: List<MenuDish>): int
+	+load(fileName: String, delimeter: String, hasHeaderLine: boolean, numFields: int, dishCollection: List<MenuDish>): int
+}
+class RecordLoaderTest [[java:load.RecordLoaderTest]] {
+	+{static} setUpBeforeClass(): void
+	+setUp(): void
+	+testDishLoaderNull(): void
+	+testOrderLoaderNull(): void
+	+testEmployeeNull(): void
+	+testDishLoaderRecords(): void
+	+testOrderLoaderRecords(): void
+	+testEmployeeLoaderRecords(): void
+}
+RecordLoaderTest --> "1" OrderLoader : orderLoader
+RecordLoaderTest --> "1" DishLoader : dishLoader
+RecordLoaderTest --> "1" EmployeeLoader : employeeLoader
+class FullDataLoader [[java:load.FullDataLoader]] {
+	-empFile: String
+	-menuDishFile: String
+	-orderItemFile: String
+	+FullDataLoader(empPath: String, dishPath: String, orderPath: String)
+	+assignOrders(personnel: List<Employee>, menu: List<MenuDish>, orders: List<OrderItem>): void
+	+performFullDataLoad(personnel: List<Employee>, menu: List<MenuDish>, orders: List<OrderItem>): int
+}
+FullDataLoader --> "1" DishLoader : menuDishLoader
+FullDataLoader --> "1" EmployeeLoader : empLoader
+FullDataLoader --> "1" OrderLoader : orderItemLoader
+IFullDataLoader <|.. FullDataLoader
+class MainControllerFactory [[java:controller.MainControllerFactory]] {
+}
+MainControllerFactory --> "1" IMainController : createMainController()
+class MainEngine [[java:controller.MainEngine]] {
+	-INPUT_ORDERITEMS_FILE: String
+	-INPUT_DISHES_FILE: String
+	-INPUT_EMPLOYEES_FILE: String
+	+MainEngine()
+	+MainEngine(empPath: String, dishPath: String, orderPath: String)
+	~loadAllData(): int
+	~computeAllStats(): void
+	~createReports(mode: String): int
+	+getEmployees(data: List<Employee>): int
+	+getDishes(data: List<MenuDish>): int
+	+performRestaurantAssessment(): void
+}
+MainEngine --> "*" Employee : personnel
+MainEngine --> "*" MenuDish : menu
+MainEngine --> "*" OrderItem : orders
+IMainController <|.. MainEngine
+class ReporterFactory [[java:reporting.ReporterFactory]] {
+	+createReporter(mode: String): IReportGenerator
+}
+class OrderItem [[java:model.OrderItem]] {
+	-id: int
+	-dishName: String
+	-empName: String
+	-timeToMake: double
+	-stars: int
+	+OrderItem(i: int, d: String, e: String, t: double, s: int)
+	+setOrderDish(orderDish: MenuDish): void
+	+setOrderEmp(orderEmp: Employee): void
+	+getDishName(): String
+	+setDishName(dishName: String): void
+	+getEmpName(): String
+	+setEmpName(empName: String): void
+	+getTimeToMake(): double
+	+getStars(): int
+}
+OrderItem --> "1" MenuDish : orderDish
+OrderItem --> "1" Employee : orderEmp
+class ApplicationMainGUI [[java:app.ApplicationMainGUI]] {
+	-{static} serialVersionUID: long
+	+ApplicationMainGUI()
+	-showEmployees(): void
+	-showDishes(): void
+	+{static} main(args: String[]): void
+}
+ApplicationMainGUI --> "1" IMainController : mainEngine
+JFrame <|-- ApplicationMainGUI
+class OrderLoader [[java:load.OrderLoader]] {
+	+constructObjectFromRow(tokens: String[], orderItems: List<OrderItem>): int
+	+load(fileName: String, delimeter: String, hasHeaderLine: boolean, numFields: int, objCollection: List<OrderItem>): int
+}
+class MenuDish [[java:model.MenuDish]] {
+	-id: int
+	-dishName: String
+	-gain: double
+	-avgTimeToMake: double
+	-evaluation: double
+	+MenuDish()
+	+MenuDish(i: int, n: String, g: double)
+	+getId(): int
+	+setId(id: int): void
+	+getDishName(): String
+	+setDishName(dishName: String): void
+	+getGain(): double
+	+setGain(gain: double): void
+	+getAvgTimeToMake(): double
+	+setAvgTimeToMake(avgTimeToMake: double): void
+	+getEvaluation(): double
+	+setEvaluation(evaluation: double): void
+	+addOrder(o: OrderItem): void
+	+computeDishStats(): int
+	+getShortReport(): String
+}
+MenuDish --> "*" OrderItem : orders
+class EmpTableView [[java:app.EmpTableView]] {
+	-{static} serialVersionUID: long
+	-table: JTable
+	-tableModel: DefaultTableModel
+	+EmpTableView(data: List<Employee>)
+}
+JPanel <|-- EmpTableView
+
+@enduml

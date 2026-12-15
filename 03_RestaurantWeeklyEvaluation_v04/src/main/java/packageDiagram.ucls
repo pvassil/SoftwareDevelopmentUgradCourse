@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<class-diagram version="1.2.4" icons="true" automaticImage="PNG" always-add-relationships="true" generalizations="true" 
+  realizations="true" associations="true" dependencies="true" nesting-relationships="true" router="FAN">  
+  <package id="1" language="java" name="model" project="03_RestaurantWeeklyEvaluation_v04" 
+    file="/03_RestaurantWeeklyEvaluation_v04/src/main/java/model" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="214" y="339"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="2" language="java" name="reporting" project="03_RestaurantWeeklyEvaluation_v04" 
+    file="/03_RestaurantWeeklyEvaluation_v04/src/main/java/reporting" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="101" x="224" y="217"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="3" language="java" name="controller" project="03_RestaurantWeeklyEvaluation_v04" 
+    file="/03_RestaurantWeeklyEvaluation_v04/src/main/java/controller" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="101" x="184" y="127"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="4" language="java" name="app" project="03_RestaurantWeeklyEvaluation_v04" 
+    file="/03_RestaurantWeeklyEvaluation_v04/src/main/java/app" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="101" x="41" y="37"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="5" language="java" name="load" project="03_RestaurantWeeklyEvaluation_v04" 
+    file="/03_RestaurantWeeklyEvaluation_v04/src/main/java/load" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="101" x="62" y="217"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="6" language="java" name="model.util" project="03_RestaurantWeeklyEvaluation_v04" 
+    file="/03_RestaurantWeeklyEvaluation_v04/src/main/java/model/util" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="438" y="373"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="7" language="java" name="model.salary" project="03_RestaurantWeeklyEvaluation_v04" 
+    file="/03_RestaurantWeeklyEvaluation_v04/src/main/java/model/salary" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="302" y="428"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <dependency id="8">    
+    <bendpoint x="193" y="217"/>    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="1"/>  
+  </dependency>  
+  <dependency id="9">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="1"/>  
+  </dependency>  
+  <dependency id="10">    
+    <end type="SOURCE" refId="1"/>    
+    <end type="TARGET" refId="7"/>  
+  </dependency>  
+  <dependency id="11">    
+    <bendpoint x="438" y="218"/>    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="6"/>  
+  </dependency>  
+  <dependency id="12">    
+    <end type="SOURCE" refId="1"/>    
+    <end type="TARGET" refId="6"/>  
+  </dependency>  
+  <dependency id="13">    
+    <end type="SOURCE" refId="4"/>    
+    <end type="TARGET" refId="3"/>  
+  </dependency>  
+  <dependency id="14">    
+    <end type="SOURCE" refId="7"/>    
+    <end type="TARGET" refId="6"/>  
+  </dependency>  
+  <dependency id="15">    
+    <end type="SOURCE" refId="2"/>    
+    <end type="TARGET" refId="1"/>  
+  </dependency>  
+  <dependency id="16">    
+    <bendpoint x="31" y="127"/>    
+    <bendpoint x="29" y="279"/>    
+    <end type="SOURCE" refId="4"/>    
+    <end type="TARGET" refId="1"/>  
+  </dependency>  
+  <dependency id="17">    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="5"/>  
+  </dependency>  
+  <dependency id="18">    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="2"/>  
+  </dependency>  
+  <dependency id="19">    
+    <bendpoint x="417" y="282"/>    
+    <end type="SOURCE" refId="2"/>    
+    <end type="TARGET" refId="6"/>  
+  </dependency>  
+  <classifier-display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
+    sort-features="false" accessors="true" visibility="true">    
+    <attributes public="true" package="true" protected="true" private="true" static="true"/>    
+    <operations public="true" package="true" protected="true" private="true" static="true"/>  
+  </classifier-display>  
+  <association-display labels="true" multiplicity="true"/>
+</class-diagram>

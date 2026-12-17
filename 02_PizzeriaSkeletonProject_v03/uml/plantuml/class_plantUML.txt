@@ -1,0 +1,158 @@
+@startuml PizzeriaV3_ClassDiagram
+
+title Pizzeria V3 - Class Diagram
+
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+hide empty members
+
+' ==========================================
+' Package client
+' ==========================================
+
+package client {
+
+    class ClientApp {
+        +{static} main(args : String[]) : void
+        -{static} addOrder(engine : PizzariaEngineInterface, type : String, qty : int) : void
+    }
+}
+
+' ==========================================
+' Package engine
+' ==========================================
+
+package engine {
+
+    interface PizzariaEngineInterface {
+        +addOrder(type : String, qty : int) : boolean
+        +produceConciseReport() : List<String>
+        +produceStructuredReport() : Collection<PizzaTypeSummaryInterface>
+    }
+
+    class PizzariaEngineFactory {
+        +createPizzariaEngine() : PizzariaEngineInterface
+    }
+
+    class PizzariaEngine <<package-private>> {
+
+        -allOrders : List<Order> {readOnly}
+
+        +PizzariaEngine()
+        +addOrder(type : String, qty : int) : boolean
+        +produceConciseReport() : List<String>
+        +produceStructuredReport() : Collection<PizzaTypeSummaryInterface>
+        -computeSummaries() : Collection<PizzaTypeSummary>
+        ~getAllOrders() : List<Order>
+    }
+}
+
+' ==========================================
+' Package dom
+' ==========================================
+
+package dom {
+
+    class Order <<final>> {
+
+        +{static} UNIT_PRICE : int = 10 {readOnly}
+        -type : String {readOnly}
+        -quantity : int {readOnly}
+
+        +Order(type : String, quantity : int)
+        +getType() : String
+        +getQuantity() : int
+        +getOrderPrice() : int
+    }
+
+    class PizzaTypeSummary {
+
+        -typeName : String
+        -numberOfOrders : int
+        -numberOfPizzas : int
+        -totalRevenue : int
+
+        +PizzaTypeSummary(typeName : String, numberOfOrders : int, numberOfPizzas : int, summaryPrice : int)
+
+        +getTypeName() : String
+        +setTypeName(typeName : String) : void
+
+        +getNumberOfOrders() : int
+        +setNumberOfOrders(numberOfOrders : int) : void
+
+        +getNumberOfPizzas() : int
+        +setNumberOfPizzas(numberOfPizzas : int) : void
+
+        +getTotalRevenue() : int
+        +setTotalRevenue(summaryPrice : int) : void
+
+        +toString() : String
+    }
+}
+
+' ==========================================
+' Package dom2app
+' ==========================================
+
+package dom2app {
+
+    interface PizzaTypeSummaryInterface {
+        +getTypeName() : String
+        +getNumberOfOrders() : int
+        +getNumberOfPizzas() : int
+        +getTotalRevenue() : int
+        +toString() : String
+    }
+}
+
+' ==========================================
+' Client dependencies
+' ==========================================
+
+ClientApp ..> PizzariaEngineFactory : <<create>>
+ClientApp ..> PizzariaEngineInterface : uses
+ClientApp ..> PizzaTypeSummaryInterface : uses
+
+' ==========================================
+' Factory dependencies
+' ==========================================
+
+PizzariaEngineFactory ..> PizzariaEngine : <<create>>
+PizzariaEngineFactory ..> PizzariaEngineInterface : returns
+
+' ==========================================
+' Interface realizations
+' ==========================================
+
+PizzariaEngine ..|> PizzariaEngineInterface
+PizzaTypeSummary ..|> PizzaTypeSummaryInterface
+
+' ==========================================
+' Engine dependencies and associations
+' ==========================================
+
+PizzariaEngineInterface ..> PizzaTypeSummaryInterface : returns
+
+PizzariaEngine "1" --> "0..*" Order : allOrders
+
+PizzariaEngine ..> PizzaTypeSummary : <<create>>
+PizzariaEngine ..> PizzaTypeSummaryInterface : returns
+
+' ==========================================
+' Notes concerning the refactoring
+' ==========================================
+
+note right of Order
+    Constructor validates type and quantity.
+    Throws IllegalArgumentException
+    for invalid parameters.
+end note
+
+note bottom of PizzariaEngine
+    addOrder() catches invalid-order exceptions.
+    computeSummaries() is shared by both reports.
+end note
+
+@enduml

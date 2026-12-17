@@ -1,0 +1,24 @@
+@startuml PizzeriaV3_PackageDiagram
+
+title Pizzeria V3 - Package Diagram
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+
+top to bottom direction
+
+package "client" as CLIENT
+package "engine" as ENGINE
+package "dom" as DOM
+package "dom2app" as DOM2APP
+
+CLIENT ..> ENGINE
+CLIENT ..> DOM2APP
+
+ENGINE ..> DOM
+ENGINE ..> DOM2APP
+
+DOM ..> DOM2APP
+
+@enduml

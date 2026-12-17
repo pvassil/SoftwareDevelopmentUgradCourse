@@ -1,46 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <class-diagram version="1.2.4" icons="true" automaticImage="PNG" always-add-relationships="true" generalizations="true" 
   realizations="true" associations="true" dependencies="true" nesting-relationships="true" router="FAN">  
-  <package id="1" language="java" name="engine" project="02_PizzariaSkeletonProject_version3" 
-    file="/02_PizzariaSkeletonProject_version3/src/main/java/engine" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="92" y="12"/>    
+  <package id="1" language="java" name="engine" project="02_PizzeriaSkeletonProject_v03" 
+    file="/02_PizzeriaSkeletonProject_v03/src/main/java/engine" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="101" x="157" y="128"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="2" language="java" name="client" project="02_PizzariaSkeletonProject_version3" 
-    file="/02_PizzariaSkeletonProject_version3/src/main/java/client" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="193" y="-78"/>    
+  <package id="2" language="java" name="dom2app" project="02_PizzeriaSkeletonProject_v03" 
+    file="/02_PizzeriaSkeletonProject_v03/src/main/java/dom2app" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="101" x="258" y="308"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="3" language="java" name="dom" project="02_PizzariaSkeletonProject_version3" 
-    file="/02_PizzariaSkeletonProject_version3/src/main/java/dom" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="71" y="102"/>    
+  <package id="3" language="java" name="client" project="02_PizzeriaSkeletonProject_v03" 
+    file="/02_PizzeriaSkeletonProject_v03/src/main/java/client" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="101" x="258" y="38"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
-  <package id="4" language="java" name="dom2app" project="02_PizzariaSkeletonProject_version3" 
-    file="/02_PizzariaSkeletonProject_version3/src/main/java/dom2app" binary="false" corner="BOTTOM_RIGHT">    
-    <position height="-1" width="-1" x="193" y="192"/>    
+  <package id="4" language="java" name="dom" project="02_PizzeriaSkeletonProject_v03" 
+    file="/02_PizzeriaSkeletonProject_v03/src/main/java/dom" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="50" width="101" x="136" y="218"/>    
     <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
   </package>  
   <dependency id="5">    
-    <bendpoint x="127" y="77"/>    
-    <end type="SOURCE" refId="1"/>    
-    <end type="TARGET" refId="4"/>  
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="1"/>  
   </dependency>  
   <dependency id="6">    
-    <end type="SOURCE" refId="2"/>    
+    <end type="SOURCE" refId="1"/>    
     <end type="TARGET" refId="4"/>  
   </dependency>  
   <dependency id="7">    
-    <end type="SOURCE" refId="3"/>    
-    <end type="TARGET" refId="4"/>  
+    <bendpoint x="267" y="218"/>    
+    <end type="SOURCE" refId="1"/>    
+    <end type="TARGET" refId="2"/>  
   </dependency>  
   <dependency id="8">    
-    <end type="SOURCE" refId="1"/>    
-    <end type="TARGET" refId="3"/>  
+    <end type="SOURCE" refId="4"/>    
+    <end type="TARGET" refId="2"/>  
   </dependency>  
   <dependency id="9">    
-    <end type="SOURCE" refId="2"/>    
-    <end type="TARGET" refId="1"/>  
+    <bendpoint x="288" y="128"/>    
+    <bendpoint x="288" y="218"/>    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="2"/>  
   </dependency>  
   <classifier-display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
     sort-features="false" accessors="true" visibility="true">    

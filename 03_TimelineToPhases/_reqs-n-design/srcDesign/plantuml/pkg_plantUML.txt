@@ -1,0 +1,43 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #19344A
+skinparam ArrowColor #526B7E
+skinparam packageBorderColor #7890A2
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageFontStyle bold
+skinparam packageFontSize 17
+skinparam dpi 130
+skinparam nodesep 44
+skinparam ranksep 46
+title **Time series analysis**  /  Package dependencies
+
+package application {
+    rectangle "DemoApp  |  InteractiveCLIApp" as apps #ECEFF3
+}
+package engine {
+    rectangle "**IEngine**\nEngineFactory" as api #CDE7FF
+}
+package parsing {
+    rectangle "**IParser**\nParserFactory" as parseApi #CDE7FF
+}
+package analysis {
+    rectangle "**IAnalyser**\nAnalyserFactory" as analyseApi #CDE7FF
+}
+package visual {
+    rectangle "**IVisualizer**\nVisualizerFactory" as visualApi #CDE7FF
+}
+package domain {
+    rectangle "TimeSeries  |  Phase  |  ValuePair" as data #CDEFCB
+}
+
+application ..> engine
+engine ..> parsing
+engine ..> analysis
+engine ..> visual
+engine ..> domain
+parsing ..> domain
+analysis ..> domain
+visual ..> domain
+caption Arrows point from each package to the packages it uses.
+@enduml

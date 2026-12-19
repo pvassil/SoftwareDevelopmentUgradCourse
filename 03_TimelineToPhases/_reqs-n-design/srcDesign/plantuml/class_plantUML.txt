@@ -1,0 +1,171 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #19344A
+skinparam ArrowColor #526B7E
+skinparam packageBorderColor #7890A2
+skinparam packageBackgroundColor #F7FAFC
+skinparam packageFontStyle bold
+skinparam packageFontSize 17
+skinparam dpi 100
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #EBF0F5
+skinparam classBorderColor #506D83
+skinparam nodesep 32
+skinparam ranksep 48
+skinparam classFontStyle bold
+hide empty members
+title **Time series analysis**  /  Classes and subsystem boundaries
+
+package application {
+    class "~ DemoApp" as DemoApp {
+        +{static} main(args: String[]): void
+    }
+    class "~ InteractiveCLIApp" as InteractiveCLIApp {
+        +{static} main(args: String[]): void
+    }
+}
+
+package engine {
+    interface "+ IEngine" as IEngine #CDE7FF {
+        +setTimeSeries(filename: String): int
+        +producePhases(): int
+        +reportPhases(): List<String>
+        +consoleVerticalReport(): String
+        +setVisualizer(visualizerType: String): void
+        +visualize(printstream: PrintStream): char[][]
+    }
+    class "+ EngineFactory" as EngineFactory #CDE7FF {
+        +createMainEngine(): IEngine
+    }
+    class "~ MainEngine" as MainEngine {
+        -parser: IParser
+        -analyser: IAnalyser
+        -visualizer: IVisualizer
+        -timeseries: TimeSeries
+        -phases: List<Phase>
+        +MainEngine()
+        +getParser(): IParser
+        +getAnalyzer(): IAnalyser
+        +getVisualizer(): IVisualizer
+    }
+    EngineFactory ..> MainEngine : creates
+    IEngine <|.. MainEngine
+}
+
+package parsing {
+    interface "+ IParser" as IParser #CDE7FF {
+        +parse(fileName: String): TimeSeries
+    }
+    class "+ ParserFactory" as ParserFactory #CDE7FF {
+        +createParser(concreteClassName: String): IParser
+    }
+    class "~ SimpleTextParser" as SimpleTextParser {
+        -logErrorMsg(numLinesParsed: int, line: String): void
+    }
+    class "~ TestParser" as TestParser
+    IParser <|.. SimpleTextParser
+    IParser <|.. TestParser
+    ParserFactory ..> SimpleTextParser : creates
+    ParserFactory ..> TestParser : creates
+}
+
+package analysis {
+    interface "+ IAnalyser" as IAnalyser #CDE7FF {
+        +producePhasesFromTimeSeries(timeseries: TimeSeries): List<Phase>
+    }
+    class "+ AnalyserFactory" as AnalyserFactory #CDE7FF {
+        +createAnalyser(concreteClassName: String): IAnalyser
+    }
+    class "~ NaiveAnalyser" as NaiveAnalyser
+    IAnalyser <|.. NaiveAnalyser
+    AnalyserFactory ..> NaiveAnalyser : creates
+}
+
+package visual {
+    interface "+ IVisualizer" as IVisualizer #CDE7FF {
+        +visualize(printstream: PrintStream): char[][]
+    }
+    class "+ VisualizerFactory" as VisualizerFactory #CDE7FF {
+        +createVisualizer(concreteClassName: String, timeseries: TimeSeries): IVisualizer
+    }
+    class "~ AbstractRasterBasedVisualizer" as AbstractRasterBasedVisualizer {
+        -rowInterval: double
+        -minY: double
+        -maxY: double
+        -values: List<ValuePair>
+        #raster: char[][]
+        #numCols: int
+        #numRows: int
+        #timeseries: TimeSeries
+        +AbstractRasterBasedVisualizer(timeseries: TimeSeries)
+        #produceRaster(timeseries: TimeSeries): char[][]
+    }
+    class "~ ConsoleVisualizer" as ConsoleVisualizer {
+        +ConsoleVisualizer(timeseries: TimeSeries)
+    }
+    class "~ HtmlVisualizer" as HtmlVisualizer {
+        -header: String
+        +HtmlVisualizer(timeseries: TimeSeries)
+    }
+    IVisualizer <|.. ConsoleVisualizer
+    IVisualizer <|.. HtmlVisualizer
+    VisualizerFactory ..> ConsoleVisualizer : creates
+    VisualizerFactory ..> HtmlVisualizer : creates
+    AbstractRasterBasedVisualizer <|-- ConsoleVisualizer
+    AbstractRasterBasedVisualizer <|-- HtmlVisualizer
+}
+
+package domain {
+    class "+ TimeSeries" as TimeSeries #CDEFCB {
+        ~values: List<ValuePair>
+        +TimeSeries()
+        +addValue(v: ValuePair): int
+        +getValues(): List<ValuePair>
+        +consoleVerticalReport(): String
+    }
+    class "+ Phase" as Phase #CDEFCB {
+        -startPos: int
+        -endPos: int
+        -values: List<ValuePair>
+        -trend: String
+        -endY: double
+        +Phase(v: ValuePair, aTrend: String)
+        +checkIfAppendable(v: ValuePair): Boolean
+        +appendValuePair(v: ValuePair): void
+        +decideNewTrend(v: ValuePair): String
+        +consoleVerticalReport(): String
+        +toString(): String
+    }
+    class "+ ValuePair" as ValuePair #CDEFCB {
+        -pos: int
+        -xValue: double
+        -yValue: double
+        +ValuePair(aPos: int, aX: double, aY: double)
+        +getPos(): int
+        +getX(): double
+        +getY(): double
+    }
+    TimeSeries o-- "0..*" ValuePair
+    Phase o-- "1..*" ValuePair
+}
+
+DemoApp ..> EngineFactory
+DemoApp ..> IEngine
+InteractiveCLIApp ..> EngineFactory
+InteractiveCLIApp ..> IEngine
+MainEngine --> IParser
+MainEngine ..> ParserFactory
+MainEngine --> IAnalyser
+MainEngine ..> AnalyserFactory
+MainEngine --> IVisualizer
+MainEngine ..> VisualizerFactory
+MainEngine --> "1" TimeSeries
+MainEngine --> "0..*" Phase : caches
+IParser ..> TimeSeries
+NaiveAnalyser -[hidden]-> Phase
+IAnalyser ..> Phase
+IAnalyser ..> TimeSeries
+AbstractRasterBasedVisualizer --> TimeSeries
+caption + public     ~ package-private     - private     # protected     |     Interface operations are listed once, on the interface.
+@enduml

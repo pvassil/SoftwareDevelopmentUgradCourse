@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<class-diagram version="1.2.4" icons="true" automaticImage="PNG" always-add-relationships="true" generalizations="true" 
+  realizations="true" associations="true" dependencies="true" nesting-relationships="true" router="FAN">  
+  <package id="1" language="java" name="engine" project="03_TimelineToPhases" 
+    file="/03_TimelineToPhases/src/main/java/engine" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="204" y="131"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="2" language="java" name="visual" project="03_TimelineToPhases" 
+    file="/03_TimelineToPhases/src/main/java/visual" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="63" y="221"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="3" language="java" name="analysis" project="03_TimelineToPhases" 
+    file="/03_TimelineToPhases/src/main/java/analysis" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="204" y="221"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="4" language="java" name="parsing" project="03_TimelineToPhases" 
+    file="/03_TimelineToPhases/src/main/java/parsing" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="345" y="221"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="5" language="java" name="domain" project="03_TimelineToPhases" 
+    file="/03_TimelineToPhases/src/main/java/domain" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="204" y="311"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="6" language="java" name="application" project="03_TimelineToPhases" 
+    file="/03_TimelineToPhases/src/main/java/application" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="204" y="41"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <dependency id="7">    
+    <end type="SOURCE" refId="1"/>    
+    <end type="TARGET" refId="3"/>  
+  </dependency>  
+  <dependency id="8">    
+    <end type="SOURCE" refId="2"/>    
+    <end type="TARGET" refId="5"/>  
+  </dependency>  
+  <dependency id="9">    
+    <end type="SOURCE" refId="4"/>    
+    <end type="TARGET" refId="5"/>  
+  </dependency>  
+  <dependency id="10">    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="5"/>  
+  </dependency>  
+  <dependency id="11">    
+    <end type="SOURCE" refId="1"/>    
+    <end type="TARGET" refId="2"/>  
+  </dependency>  
+  <dependency id="12">    
+    <end type="SOURCE" refId="6"/>    
+    <end type="TARGET" refId="1"/>  
+  </dependency>  
+  <dependency id="13">    
+    <end type="SOURCE" refId="1"/>    
+    <end type="TARGET" refId="4"/>  
+  </dependency>  
+  <classifier-display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
+    sort-features="false" accessors="true" visibility="true">    
+    <attributes public="true" package="true" protected="true" private="true" static="true"/>    
+    <operations public="true" package="true" protected="true" private="true" static="true"/>  
+  </classifier-display>  
+  <association-display labels="true" multiplicity="true"/>
+</class-diagram>

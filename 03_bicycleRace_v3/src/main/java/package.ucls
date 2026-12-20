@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<class-diagram version="1.2.4" icons="true" automaticImage="PNG" always-add-relationships="true" generalizations="true" 
+  realizations="true" associations="true" dependencies="true" nesting-relationships="true" router="FAN">  
+  <package id="1" language="java" name="app.reporting" project="03_bicycleRace_v3" 
+    file="/03_bicycleRace_v3/src/main/java/app/reporting" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="590" y="185"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="2" language="java" name="app.swing" project="03_bicycleRace_v3" 
+    file="/03_bicycleRace_v3/src/main/java/app/swing" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="197" y="33"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="3" language="java" name="app.swing.controller" project="03_bicycleRace_v3" 
+    file="/03_bicycleRace_v3/src/main/java/app/swing/controller" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="358" y="188"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="4" language="java" name="app.swing.view" project="03_bicycleRace_v3" 
+    file="/03_bicycleRace_v3/src/main/java/app/swing/view" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="391" y="58"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="5" language="java" name="bicycle" project="03_bicycleRace_v3" 
+    file="/03_bicycleRace_v3/src/main/java/bicycle" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="199" y="447"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="6" language="java" name="brakes" project="03_bicycleRace_v3" 
+    file="/03_bicycleRace_v3/src/main/java/brakes" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="132" y="540"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="7" language="java" name="dice" project="03_bicycleRace_v3" file="/03_bicycleRace_v3/src/main/java/dice" 
+    binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="210" y="623"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="8" language="java" name="pedals" project="03_bicycleRace_v3" 
+    file="/03_bicycleRace_v3/src/main/java/pedals" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="287" y="519"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="9" language="java" name="race.dto" project="03_bicycleRace_v3" 
+    file="/03_bicycleRace_v3/src/main/java/race/dto" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="675" y="458"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="10" language="java" name="race.init" project="03_bicycleRace_v3" 
+    file="/03_bicycleRace_v3/src/main/java/race/init" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="165" y="195"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="11" language="java" name="race.parameters" project="03_bicycleRace_v3" 
+    file="/03_bicycleRace_v3/src/main/java/race/parameters" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="384" y="344"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="12" language="java" name="race.port" project="03_bicycleRace_v3" 
+    file="/03_bicycleRace_v3/src/main/java/race/port" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="549" y="342"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="13" language="java" name="race.service" project="03_bicycleRace_v3" 
+    file="/03_bicycleRace_v3/src/main/java/race/service" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="-1" width="-1" x="205" y="320"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <dependency id="14">    
+    <bendpoint x="507" y="488"/>    
+    <end type="SOURCE" refId="13"/>    
+    <end type="TARGET" refId="12"/>  
+  </dependency>  
+  <dependency id="15">    
+    <end type="SOURCE" refId="8"/>    
+    <end type="TARGET" refId="7"/>  
+  </dependency>  
+  <dependency id="16">    
+    <end type="SOURCE" refId="12"/>    
+    <end type="TARGET" refId="11"/>  
+  </dependency>  
+  <dependency id="17">    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="11"/>  
+  </dependency>  
+  <dependency id="18">    
+    <bendpoint x="391" y="546"/>    
+    <end type="SOURCE" refId="13"/>    
+    <end type="TARGET" refId="7"/>  
+  </dependency>  
+  <dependency id="19">    
+    <end type="SOURCE" refId="13"/>    
+    <end type="TARGET" refId="5"/>  
+  </dependency>  
+  <dependency id="20">    
+    <end type="SOURCE" refId="2"/>    
+    <end type="TARGET" refId="10"/>  
+  </dependency>  
+  <dependency id="21">    
+    <end type="SOURCE" refId="12"/>    
+    <end type="TARGET" refId="9"/>  
+  </dependency>  
+  <dependency id="22">    
+    <end type="SOURCE" refId="10"/>    
+    <end type="TARGET" refId="13"/>  
+  </dependency>  
+  <dependency id="23">    
+    <end type="SOURCE" refId="2"/>    
+    <end type="TARGET" refId="4"/>  
+  </dependency>  
+  <dependency id="24">    
+    <bendpoint x="525" y="141"/>    
+    <bendpoint x="668" y="137"/>    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="9"/>  
+  </dependency>  
+  <dependency id="25">    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="12"/>  
+  </dependency>  
+  <dependency id="26">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="7"/>  
+  </dependency>  
+  <dependency id="27">    
+    <bendpoint x="56" y="563"/>    
+    <end type="SOURCE" refId="10"/>    
+    <end type="TARGET" refId="7"/>  
+  </dependency>  
+  <dependency id="28">    
+    <end type="SOURCE" refId="1"/>    
+    <end type="TARGET" refId="9"/>  
+  </dependency>  
+  <dependency id="29">    
+    <end type="SOURCE" refId="2"/>    
+    <end type="TARGET" refId="3"/>  
+  </dependency>  
+  <dependency id="30">    
+    <end type="SOURCE" refId="10"/>    
+    <end type="TARGET" refId="12"/>  
+  </dependency>  
+  <dependency id="31">    
+    <bendpoint x="566" y="545"/>    
+    <end type="SOURCE" refId="13"/>    
+    <end type="TARGET" refId="9"/>  
+  </dependency>  
+  <dependency id="32">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="6"/>  
+  </dependency>  
+  <dependency id="33">    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="8"/>  
+  </dependency>  
+  <dependency id="34">    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="1"/>  
+  </dependency>  
+  <dependency id="35">    
+    <end type="SOURCE" refId="13"/>    
+    <end type="TARGET" refId="11"/>  
+  </dependency>  
+  <dependency id="36">    
+    <end type="SOURCE" refId="4"/>    
+    <end type="TARGET" refId="3"/>  
+  </dependency>  
+  <dependency id="37">    
+    <end type="SOURCE" refId="6"/>    
+    <end type="TARGET" refId="7"/>  
+  </dependency>  
+  <classifier-display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
+    sort-features="false" accessors="true" visibility="true">    
+    <attributes public="true" package="true" protected="true" private="true" static="true"/>    
+    <operations public="true" package="true" protected="true" private="true" static="true"/>  
+  </classifier-display>  
+  <association-display labels="true" multiplicity="true"/>
+</class-diagram>

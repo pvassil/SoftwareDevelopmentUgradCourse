@@ -1,0 +1,19 @@
+@startuml
+title Bicycle Race v2 — production package dependencies
+skinparam packageStyle rectangle
+package app
+package race
+package bicycle
+package brakes
+package pedals
+package dice
+app ..> race : IRace, factory, results
+app ..> bicycle : DamageStatus
+race ..> bicycle : manager API, factory
+race ..> dice : IDice, RandomDice
+bicycle ..> brakes : IBrakes, BrakeFactory
+bicycle ..> pedals : IPedal, PedalFactory
+bicycle ..> dice : IDice, RandomDice
+brakes ..> dice : IDice, RandomDice
+pedals ..> dice : IDice, RandomDice
+@enduml

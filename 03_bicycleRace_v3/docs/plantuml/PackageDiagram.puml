@@ -1,0 +1,47 @@
+@startuml
+title Bicycle Race - production package dependencies
+skinparam packageStyle rectangle
+package "app" as app
+package "app.reporting" as reporting
+package "app.swing" as swing
+package "app.swing.controller" as controller
+package "app.swing.view" as view
+package "bicycle" as bicycle
+package "brakes" as brakes
+package "dice" as dice
+package "pedals" as pedals
+package "race.dto" as dto
+package "race.init" as init
+package "race.parameters" as parameters
+package "race.port" as port
+package "race.service" as service
+app ..> reporting
+app ..> dto
+app ..> init
+app ..> parameters
+app ..> port
+reporting ..> dto
+swing ..> controller
+swing ..> view
+swing ..> init
+controller ..> reporting
+controller ..> dto
+controller ..> parameters
+controller ..> port
+view ..> controller
+bicycle ..> brakes
+bicycle ..> pedals
+bicycle ..> dice
+brakes ..> dice
+pedals ..> dice
+init ..> dice
+init ..> port
+init ..> service
+port ..> dto
+port ..> parameters
+service ..> bicycle
+service ..> dice
+service ..> dto
+service ..> parameters
+service ..> port
+@enduml

@@ -1,0 +1,224 @@
+@startuml
+title Bicycle Race v2 — principal production classes
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide empty members
+package app {
+  class BicycleSimpleApplication {
+    +run(): void
+    +{static} main(args: String[]): void
+  }
+}
+package "app.swing" {
+  class BicycleSwingApplication
+}
+package "app.swing.view" {
+  class MainFrame
+  class RegistrationPanel
+  class RaceResultsPanel
+}
+package "app.swing.controller" {
+  class AppController {
+    +registerBicycle(name, pedalType, brakeType, initialVelocity): String
+    +getRegisteredBicycleCount(): int
+    +runRace(): String
+  }
+}
+package "app.reporting" {
+  class RaceReportFormatter {
+    +format(result: RaceResult): String
+  }
+}
+package "race.parameters" {
+  class VehicleRegistrationParameters {
+    -name: String
+    -pedalType: String
+    -brakeType: String
+    -initialVelocity: double
+  }
+}
+package "race.port" {
+  interface IRace {
+    +registerVehicle(parameters: VehicleRegistrationParameters): RegistrationResult
+    +runRace(): RaceResult
+  }
+}
+package "race.init" {
+  class RaceTypeFactory {
+    +createRaceWithStages(): IRace
+    +createRaceWithStages(dice: IDice): IRace
+  }
+}
+package "race.service" {
+  class RaceWithStagesService {
+    -TOTAL_PARTS: int = 4
+    -PART_DISTANCE: double = 2000
+    -runPart(part: int, contestant: IBicycleManager): StageResult
+  }
+}
+package "race.dto" {
+  class RegistrationResult {
+    -name: String
+    -pedalType: String
+    -brakeType: String
+    -initialVelocity: double
+    -totalContestants: int
+  }
+  enum StageDamage {
+    OK
+    BRAKES_BROKEN
+    PEDAL_BROKEN
+    BOTH_BROKEN
+    +isBroken(): boolean
+  }
+  class RaceResult {
+    +getStageResults(): List<StageResult>
+    +getWinner(): Optional<StageResult>
+  }
+  class StageResult {
+    -part: int
+    -name: String
+    -pedalingRate: double
+    -brakingForce: double
+    -velocity: double
+    -totalTime: double
+    -damageStatus: StageDamage
+  }
+}
+package bicycle {
+  class BicycleState {
+    -velocity: double
+    -timeRun: double
+  }
+  interface IBicycleManager {
+    +getName(): String
+    +getVelocity(): double
+    +getTimeRun(): double
+    +reset(): BicycleState
+    +setPedaling(rate: double): double
+    +setBraking(force: double): double
+    +computeTime(distance: double): double
+    +checkDamage(): DamageStatus
+  }
+  class BicycleManagerFactory {
+    +BicycleManagerFactory()
+    +BicycleManagerFactory(dice: IDice)
+    +createBicycleManager(pedalType: String, brakeType: String, name: String, initialVelocity: double): IBicycleManager
+  }
+  class BicycleManager {
+    -BRAKE_FAILURE_THRESHOLD: double = 0.7
+    ~BicycleManager(name: String, initialVelocity: double, pedal: IPedal, brakes: IBrakes)
+  }
+  class Bicycle <<package-private>> {
+    -name: String
+    -initialVelocity: double
+    -velocity: double
+    -timeRun: double
+  }
+  enum DamageStatus {
+    OK
+    BRAKES_BROKEN
+    PEDAL_BROKEN
+    BOTH_BROKEN
+    +isBroken(): boolean
+  }
+}
+package brakes {
+  interface IBrakes {
+    +getSpeedReduction(force: double): double
+    +reportIfBroken(threshold: double): boolean
+  }
+  class BrakeFactory {
+    +constructBrake(type: String): IBrakes
+  }
+  class NiceBrakes
+  class DuperBrakes
+}
+package pedals {
+  interface IPedal {
+    +getSpeed(rate: double): double
+    +reportIfBroken(): boolean
+  }
+  class PedalFactory {
+    +constructPedal(type: String): IPedal
+  }
+  class SimplePedal
+  class ZuperPedal
+}
+package dice {
+  interface IDice {
+    +roll(): double
+  }
+  class RandomDice
+}
+BicycleSwingApplication ..> RaceTypeFactory
+BicycleSwingApplication ..> AppController
+BicycleSwingApplication ..> MainFrame
+MainFrame *-- RegistrationPanel
+MainFrame *-- RaceResultsPanel
+RegistrationPanel ..> AppController
+RaceResultsPanel ..> AppController
+AppController --> IRace
+AppController ..> VehicleRegistrationParameters
+AppController ..> RegistrationResult
+AppController --> RaceReportFormatter
+BicycleSimpleApplication --> RaceReportFormatter
+RaceReportFormatter ..> RaceResult
+RaceReportFormatter ..> StageResult
+RaceReportFormatter ..> StageDamage
+BicycleSimpleApplication --> IRace
+BicycleSimpleApplication ..> RaceTypeFactory
+BicycleSimpleApplication ..> VehicleRegistrationParameters
+BicycleSimpleApplication ..> RegistrationResult
+IRace ..> VehicleRegistrationParameters
+IRace ..> RegistrationResult
+IRace ..> RaceResult
+IBicycleManager ..> BicycleState
+RaceWithStagesService ..> RegistrationResult
+RaceWithStagesService ..> StageDamage
+RaceWithStagesService ..|> IRace
+RaceTypeFactory ..> RaceWithStagesService : creates
+RaceTypeFactory ..> IRace
+RaceTypeFactory ..> RandomDice : creates default
+RaceTypeFactory ..> IDice
+RaceWithStagesService --> "0..*" IBicycleManager : contestants
+RaceWithStagesService --> BicycleManagerFactory
+RaceWithStagesService --> IDice
+RaceWithStagesService ..> RaceResult : creates
+RaceWithStagesService ..> StageResult : creates
+RaceWithStagesService ..> DamageStatus
+RaceResult --> "0..*" StageResult : observations
+RaceResult --> "0..1" StageResult : winner
+StageResult --> StageDamage
+IBicycleManager ..> DamageStatus
+BicycleManager ..|> IBicycleManager
+BicycleManagerFactory ..> IBicycleManager
+BicycleManagerFactory ..> BicycleManager : creates
+BicycleManagerFactory --> BrakeFactory
+BicycleManagerFactory --> PedalFactory
+BicycleManagerFactory ..> RandomDice : creates default
+BicycleManagerFactory ..> IDice
+BicycleManager *-- Bicycle
+BicycleManager ..> IBrakes
+BicycleManager ..> IPedal
+BicycleManager ..> DamageStatus
+Bicycle --> IBrakes
+Bicycle --> IPedal
+BrakeFactory ..> NiceBrakes : creates
+BrakeFactory ..> DuperBrakes : creates
+BrakeFactory ..> IBrakes
+BrakeFactory --> IDice
+BrakeFactory ..> RandomDice : creates default
+NiceBrakes ..|> IBrakes
+DuperBrakes ..|> IBrakes
+NiceBrakes --> IDice
+PedalFactory ..> SimplePedal : creates
+PedalFactory ..> ZuperPedal : creates
+PedalFactory ..> IPedal
+PedalFactory --> IDice
+PedalFactory ..> RandomDice : creates default
+SimplePedal ..|> IPedal
+ZuperPedal ..|> IPedal
+SimplePedal --> IDice
+RandomDice ..|> IDice
+@enduml

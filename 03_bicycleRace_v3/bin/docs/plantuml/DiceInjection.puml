@@ -1,0 +1,47 @@
+@startuml
+title Dice abstraction and dependency injection
+left to right direction
+skinparam packageStyle rectangle
+package "Production (src/main/java)" {
+  interface IDice {
+    +roll(): double
+  }
+  class RandomDice
+  class RaceTypeFactory
+  class RaceWithStages
+  class BicycleManagerFactory
+  class BrakeFactory
+  class PedalFactory
+  class NiceBrakes
+  class SimplePedal
+}
+package "Tests (src/test/java)" {
+  class FixedDice {
+    +FixedDice(values: double...)
+    +roll(): double
+    +assertExhausted(): void
+  }
+  class RaceWithStagesTest
+}
+RandomDice ..|> IDice
+FixedDice ..|> IDice
+RaceTypeFactory ..> RandomDice : default
+RaceTypeFactory ..> RaceWithStages : creates with IDice
+RaceWithStages --> IDice : rates and forces
+RaceWithStages --> BicycleManagerFactory
+BicycleManagerFactory --> BrakeFactory
+BicycleManagerFactory --> PedalFactory
+BrakeFactory --> IDice
+PedalFactory --> IDice
+BrakeFactory ..> NiceBrakes : creates with IDice
+PedalFactory ..> SimplePedal : creates with IDice
+NiceBrakes --> IDice : damage
+SimplePedal --> IDice : damage
+RaceWithStagesTest ..> FixedDice : creates
+RaceWithStagesTest ..> RaceTypeFactory : injects dice
+note bottom of IDice
+  Only the interface is known to the
+  classes that consume random values.
+  FixedDice is not included in production.
+end note
+@enduml
